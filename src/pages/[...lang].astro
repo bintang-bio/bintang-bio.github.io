@@ -1,0 +1,379 @@
+---
+import { profile, openToRemoteWork } from "../profile";
+import "../style.css";
+import java from "devicon/icons/java/java-original.svg?url";
+import spring from "devicon/icons/spring/spring-original.svg?url";
+import postgres from "devicon/icons/postgresql/postgresql-original.svg?url";
+import docker from "devicon/icons/docker/docker-original.svg?url";
+import git from "devicon/icons/git/git-original.svg?url";
+import rust from "devicon/icons/rust/rust-original.svg?url";
+export function getStaticPaths() {
+  return [{ params: { lang: undefined } }, { params: { lang: "id" } }];
+}
+const id = Astro.params.lang === "id";
+const { t, nav, jobs, projects, stack, foundations, steps } = profile(id);
+const marks = [
+  [java, "Java", "#branch"],
+  [spring, "Spring", "#hermes"],
+  [postgres, "PostgreSQL"],
+  [docker, "Docker"],
+  [rust, "Rust", "#rust"],
+  [git, "Git"],
+];
+const intro = t(
+  "I build payment and billing systems in Java. I design the architecture and work with AI agents across the stack.",
+  "Saya membangun sistem pembayaran dan tagihan dengan Java. Saya merancang arsitekturnya dan bekerja bersama agen AI dari backend hingga frontend.",
+);
+const name = "Aditya Bintang Pratama";
+const title = name + " — Backend Engineer · Solution Architect · IT Consultant";
+---
+
+<!doctype html>
+<html lang={id ? "id" : "en"}>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title}</title>
+    <meta name="description" content={intro} />
+    <link rel="canonical" href={Astro.url} />
+    <link rel="alternate" hreflang="en" href={Astro.site} />
+    <link rel="alternate" hreflang="id" href={new URL("/id/", Astro.site)} />
+    <meta property="og:title" content={title} />
+    <meta property="og:image" content={new URL("/portrait.webp", Astro.site)} />
+    <meta property="og:description" content={intro} />
+    <link
+      rel="icon"
+      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6'/%3E%3Cpath fill='%23ff454e' d='M6 5h6v8h10v10H6zM24 22h4v4h-4z'/%3E%3C/svg%3E"
+    />
+    <script is:inline>
+      try {
+        document.documentElement.classList.toggle(
+          "light",
+          localStorage.theme === "light",
+        );
+        if (
+          !sessionStorage.seen &&
+          !location.hash &&
+          !matchMedia("(prefers-reduced-motion: reduce)").matches
+        ) {
+          sessionStorage.seen = "1";
+          document.documentElement.classList.add("booting");
+          setTimeout(
+            () => document.documentElement.classList.remove("booting"),
+            1700,
+          );
+        }
+      } catch {}
+    </script>
+  </head>
+  <body id="home">
+    <div id="boot">
+      <button class="btn">{t("Skip intro", "Lewati intro")}</button>
+      <pre aria-hidden="true">{`$ boot bintang.sys
+[ ok ] java.runtime
+[ ok ] payments.core
+[ ok ] ai.agent
+> render --name_`}</pre>
+    </div>
+    <header class="wrap flex items-center justify-between">
+      <a class="brand" href="#home">
+        code.by.bintang
+      </a>
+      <button id="menu" class="btn" aria-expanded="false" aria-controls="nav">
+        Menu
+      </button>
+      <nav id="nav">
+        {Object.entries(nav).map(([k, label]) => (
+          <a href={"#" + k}>{label}</a>
+        ))}
+        <div class="flex gap-3">
+          <a
+            class="btn"
+            id="locale"
+            href={id ? "/" : "/id/"}
+            lang={id ? "en" : "id"}
+            aria-label={id ? "English" : "Bahasa Indonesia"}
+          >
+            {id ? "EN" : "ID"}
+          </a>
+          <button class="btn" id="theme">
+            <span>{t("Light", "Terang")}</span>
+            <span>{t("Dark", "Gelap")}</span>
+          </button>
+        </div>
+      </nav>
+    </header>
+    <main>
+      <section class="hero wrap">
+        <div class="photo">
+          <img
+            src="/portrait.webp"
+            width="800"
+            height="1067"
+            fetchpriority="high"
+            alt={name}
+          />
+        </div>
+        <div class="identity">
+          <p>Backend Lead · Solution Architect · IT Consultant</p>
+          <h1 aria-label={name}>
+            {name.split(" ").map((word) => (
+              <span aria-hidden="true">
+                {word.split("").map((ch) => (
+                  <i>{ch}</i>
+                ))}
+              </span>
+            ))}
+          </h1>
+          <p class="lead">{intro}</p>
+          <div class="flex flex-wrap gap-3">
+            <a class="btn primary" href="#work">
+              {t("See my work", "Lihat proyek")} →
+            </a>
+            <a class="btn" download href="/Aditya_Bintang_Pratama.pdf">
+              ↓ <span class="hidden sm:inline">{t("Download", "Unduh")}</span>{" "}
+              CV
+            </a>
+          </div>
+        </div>
+      </section>
+      <button
+        class="ticker"
+        aria-pressed="false"
+        aria-label={t(
+          "Pause or resume scrolling stack",
+          "Jeda atau lanjutkan teks berjalan",
+        )}
+      >
+        {[0, 1].map(() => (
+          <span aria-hidden="true">
+            JAVA　/　SPRING BOOT　/　MICROSERVICES　/　SOLUTION
+            ARCHITECTURE　/　POSTGRESQL　/　H2H　/　RUST　/　CLAUDE CODE　/　
+          </span>
+        ))}
+      </button>
+      <section id="journey">
+        <div class="wrap">
+          <small>{t("The journey", "Perjalanan karier")}</small>
+          <h2>
+            {t(
+              "From bank middleware to system architecture",
+              "Dari middleware bank ke arsitektur sistem",
+            )}
+          </h2>
+          <div class="career">
+            {jobs.map(([dates, company, role, desc]) => (
+              <article>
+                <small>{dates}</small>
+                <h3>{company}</h3>
+                <strong>{role}</strong>
+                <p>{desc}</p>
+              </article>
+            ))}
+            {openToRemoteWork && (
+              <a class="next" href="#contact">
+                <small>{t("What’s next?", "Selanjutnya?")}</small>
+                <h3>{t("Open to work", "Terbuka untuk tawaran kerja")}</h3>
+                <p>
+                  {t("Remote opportunities only", "Khusus kerja jarak jauh")}
+                </p>
+                <b class="flex justify-between">
+                  {t("Let’s talk", "Hubungi saya")} <span>→</span>
+                </b>
+              </a>
+            )}
+          </div>
+        </div>
+      </section>
+      <section id="work">
+        <div class="wrap">
+          <small>{t("Selected work", "Proyek pilihan")}</small>
+          <h2>{t("Systems I’ve worked on", "Sistem yang saya bangun")}</h2>
+          {projects.map(([key, role, project, desc, tags]) => (
+            <article id={key} class="line">
+              <div>
+                <small>{role}</small>
+                <h3>{project}</h3>
+              </div>
+              <div>
+                <p>{desc}</p>
+                <code>{tags}</code>
+              </div>
+            </article>
+          ))}
+        </div>
+      </section>
+      <section id="stack">
+        <div class="wrap">
+          <small>Stack</small>
+          <h2>{t("Tools I use", "Teknologi yang saya gunakan")}</h2>
+          <div class="marks flex justify-between">
+            {marks.map(([src, alt, href]) =>
+              href ? (
+                <a href={href}>
+                  <img src={src} alt={alt} />
+                </a>
+              ) : (
+                <img src={src} alt={alt} />
+              ),
+            )}
+          </div>
+          {stack.map(([key, value]) => (
+            <div class="line">
+              <h3>{key}</h3>
+              <p class="whitespace-pre-line">{value}</p>
+            </div>
+          ))}
+        </div>
+      </section>
+      <section id="ai">
+        <div class="wrap">
+          <small>{t("AI workflow", "Alur kerja AI")}</small>
+          <h2>
+            {t("How I work with AI agents", "Cara saya bekerja dengan agen AI")}
+          </h2>
+          <blockquote>
+            {t(
+              "I design the architecture and own every decision; AI agents help me write the code. Every line is reviewed, tested, and understood before it ships.",
+              "Saya merancang arsitektur dan bertanggung jawab atas setiap keputusan. Agen AI membantu menulis kode. Saya meninjau, menguji, dan memahami setiap baris sebelum rilis.",
+            )}
+          </blockquote>
+          <div class="grid md:grid-cols-3 gap-8 foundations">
+            {foundations.map(([key, desc]) => (
+              <article>
+                <h3>{key}</h3>
+                <p>{desc}</p>
+              </article>
+            ))}
+          </div>
+          <small>
+            {t("From code to deployment", "Dari kode hingga rilis")}
+          </small>
+          <ol class="steps">
+            {steps.map(([key, desc]) => (
+              <li>
+                <h3>{key}</h3>
+                <p>{desc}</p>
+              </li>
+            ))}
+          </ol>
+          <p>
+            {t(
+              "If a check fails or a reviewer requests changes, I revise the code and run the checks again.",
+              "Jika pemeriksaan gagal atau peninjau meminta perubahan, saya memperbaiki kode dan mengulang pemeriksaan.",
+            )}
+          </p>
+          <h3 class="mt-8">
+            <small>{t("AI tools I use", "Alat AI yang saya gunakan")}</small>
+            Claude Code · OMP · Codex · Antigravity
+          </h3>
+        </div>
+      </section>
+      <section id="rust">
+        <div class="wrap split">
+          <div>
+            <small>{t("Learning in public", "Catatan belajar")}</small>
+            <h2>{t("I love Rust.", "Saya suka Rust.")}</h2>
+            <p>
+              {t(
+                "I’m still learning. So far I’ve built small CLI tools and utilities, not production systems.",
+                "Saya masih belajar. Sejauh ini saya membuat alat CLI dan utilitas kecil, belum sistem produksi.",
+              )}
+            </p>
+            <pre class="terminal"><b>$ cargo run</b><code>{'fn main() {\n    let lang = "Rust";\n    println!("I love {lang}.");\n}'}</code><b>I love Rust.</b></pre>
+          </div>
+          <div>
+            <h3>{t("After years with Java", "Setelah lama memakai Java")}</h3>
+            <p>
+              {t(
+                "I wanted to build native tools without the JVM or a garbage collector. Rust lets me do that while checking ownership and borrowing at compile time.",
+                "Saya ingin membuat aplikasi native tanpa JVM atau garbage collector. Rust memeriksa ownership dan borrowing saat kompilasi.",
+              )}
+            </p>
+            <hr />
+            <h3>
+              {t(
+                "A second check on AI code",
+                "Pemeriksaan tambahan untuk kode AI",
+              )}
+            </h3>
+            <p>
+              {t(
+                "Most of my code is now drafted by AI agents. The Rust compiler catches type and ownership mistakes before the program runs. I still need to test the logic myself.",
+                "Kini agen AI menulis draf awal sebagian besar kode saya. Kompiler Rust menangkap kesalahan tipe dan ownership sebelum program berjalan. Logikanya tetap perlu saya uji sendiri.",
+              )}
+            </p>
+          </div>
+        </div>
+      </section>
+      <section id="about">
+        <div class="wrap split">
+          <img
+            loading="lazy"
+            width="850"
+            height="1133"
+            src="/bintang.webp"
+            alt={name}
+          />
+          <div>
+            <small>{nav.about}</small>
+            <h2>{t("Call me Bintang.", "Panggil saya Bintang.")}</h2>
+            <p>
+              {t(
+                "I’m Aditya Bintang Pratama, a backend engineer and solution architect based in Semarang. I started with banking middleware, built integrations at a software agency and now lead backend teams working on payment systems.",
+                "Saya Aditya Bintang Pratama, backend engineer dan solution architect dari Semarang. Saya memulai karier di middleware perbankan, mengerjakan integrasi di software house, dan kini memimpin tim backend untuk sistem pembayaran.",
+              )}
+            </p>
+            <p class="mt-6">
+              {t(
+                "As an IT consultant, I help teams turn business requirements into service boundaries, data flows and APIs they can maintain.",
+                "Sebagai konsultan TI, saya membantu tim menerjemahkan kebutuhan bisnis menjadi batas layanan, alur data, dan API yang mudah dirawat.",
+              )}
+            </p>
+          </div>
+        </div>
+      </section>
+      <section id="contact">
+        <div class="wrap">
+          <small>{nav.contact}</small>
+          <h2>
+            {t(
+              "Let’s build something reliable.",
+              "Mari bangun sistem yang andal.",
+            )}
+          </h2>
+          <div class="flex flex-wrap gap-3">
+            <a class="btn primary" href="mailto:code.by.abp@gmail.com">
+              code.by.abp@gmail.com
+            </a>
+            <a class="btn" href="https://www.linkedin.com/in/a-bintang-p/">
+              LinkedIn
+            </a>
+            <a class="btn" href="https://wa.me/6281949928898">
+              WhatsApp
+            </a>
+          </div>
+          <hr />
+          <footer class="flex flex-wrap items-center justify-between gap-6">
+            <a class="brand" href="#home">
+              code.by.bintang<span>_</span>
+            </a>
+            <p>
+              © {new Date().getFullYear()} {name} ·{" "}
+              {t(
+                "Built with Astro and AI agents",
+                "Dibuat dengan Astro dan agen AI",
+              )}
+            </p>
+            <a class="btn" href="#home">
+              {t("Back to top", "Kembali ke atas")} ↑
+            </a>
+          </footer>
+        </div>
+      </section>
+    </main>
+    <script>
+      import "../client";
+    </script>
+  </body>
+</html>

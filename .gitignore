@@ -1,0 +1,11 @@
+/.mcp.json
+/.design/
+/Aditya_Bintang_Pratama.pdf
+/WhatsApp Image 2026-12-16 at 00.22.01.jpeg
+/assets/photo*.jpg
+.env
+.env.*
+!.env.example
+node_modules/
+.astro/
+dist/
